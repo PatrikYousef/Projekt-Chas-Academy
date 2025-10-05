@@ -4,13 +4,17 @@
 #include "login.h"
 #include "utils.h"
 #include "weather.h"
+#include "cache.h"
+#include "cities.h"
 
 int main() {
     curl_global_init(CURL_GLOBAL_DEFAULT);
     int choice;
 
+    // 🔐 Startar inloggning
+    login();
+
     while (true) {
-        login();
         clearScreen();
 
         printf("═══════════════════════════════════════════════════════════════\n");
@@ -18,24 +22,31 @@ int main() {
         printf("═══════════════════════════════════════════════════════════════\n");
         tiden();
         printf("═══════════════════════════════════════════════════════════════\n\n");
-        printf("\n1️⃣  Avsluta programmet\n");
-        printf("\n2️⃣  Hämta väder för vald stad\n");
-        printf("\n3️⃣  Hjälp / Instruktioner\n");
-        printf("\n4️⃣  Om programmet\n");
-        printf("\n5️⃣  Visa tid och datum\n");
-        printf("\n6️⃣  Skapa ett konto\n");
-        printf("\n7️⃣  Visa alla konton\n");
-        printf("═══════════════════════════════════════════════════════════════\n");
-        printf(" 👉 Ange ditt val (1-7): ");
+
+        printf("🌍  HUVUDMENY:\n\n");
+        printf("\n1️⃣  🚪 Avsluta programmet\n");
+        printf("\n2️⃣  ☀️  Hämta väder för vald stad\n");
+        printf("\n3️⃣  🆘 Hjälp / Instruktioner\n");
+        printf("\n4️⃣  ℹ️  Om programmet\n\n");
+printf("═══════════════════════════════════════════════════════════════\n\n");
+        printf("\n💾  KONTO & LAGRING:\n\n");
+        printf("\n5️⃣  👤 Skapa ett konto\n");
+        printf("\n6️⃣  📂 Visa alla konton\n");
+        printf("\n7️⃣  📄 Läs sparad JSON (🧠 Stack)\n");
+        printf("\n8️⃣  💾 Läs sparad JSON (📦 Heap)\n");
+
+        printf("\n═══════════════════════════════════════════════════════════════\n");
+        printf(" 👉 Ange ditt val (1–10): ");
 
         if (scanf("%d", &choice) != 1) {
             clearScreen();
             printf("\n❌ Felaktig inmatning. Endast siffror tillåtna!\n\n");
-            break;
+            while (getchar() != '\n'); // rensa inmatningsbufferten
+            continue;
         }
 
         switch (choice) {
-            case 1: // Avslutning
+            case 1:
                 clearScreen();
                 printf("═══════════════════════════════════════════════════════════════\n");
                 printf(" 👋 Tack för att du använde 🌤️ Väderhämtaren.\n");
@@ -64,25 +75,33 @@ int main() {
 
             case 5:
                 clearScreen();
-                tiden();
+                createLogin();
                 waitForEnter();
                 break;
 
             case 6:
                 clearScreen();
-                createLogin();
+                showlogin();
                 waitForEnter();
                 break;
-                
+
             case 7:
                 clearScreen();
-                showlogin();
+                Stack();
+                waitForEnter();
+                break;
+
+            case 8:
+                clearScreen();
+                Heap();
                 waitForEnter();
                 break;
 
             default:
                 clearScreen();
-                printf("❌ Ogiltigt val. Ange en siffra mellan 1 och 7.\n");
+                printf("❌ Ogiltigt val. Ange en siffra mellan 1 och 10.\n");
+                waitForEnter();
+                break;
         }
     }
 

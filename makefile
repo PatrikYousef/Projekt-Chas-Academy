@@ -18,7 +18,8 @@ CFLAGS += $(CURL_CFLAGS)
 LDFLAGS = $(CURL_LIBS)
 
 # Källkodsfiler
-SRC = src/main.c src/login.c src/utils.c src/weather.c src/cJSON.c   # 👈 NYTT
+SRC = src/main.c src/login.c src/utils.c src/weather.c src/cache.c src/cities.c src/cJSON.c
+
 
 # Objektfiler
 OBJ = $(SRC:src/%.c=build/%.o)
